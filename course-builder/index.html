@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StandCard Course Builder — Printable Ground QR Poster</title>
+  <style>
+    :root {
+      --canvas: #F6F8F7;
+      --panel: #E9F0EC;
+      --cream: #FFFFFF;
+      --hairline: #D5DFDA;
+      --outline: #7B8C84;
+      --hunter: #0E4D3A;
+      --terracotta: #D9481E;
+      --deep-terra: #B83514;
+      --pale-terra: #FCEEEB;
+      --ink: #111815;
+      --ink-sec: #47554F;
+      --ink-muted: #5D6B65;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--hunter);
+      color: #FFFFFF;
+      padding: 18px 24px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      font-weight: 600;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--hunter); color: #FFFFFF; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-light { background: #FFFFFF; color: var(--hunter); }
+    .btn-outline-light { background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(255,255,255,0.28); }
+    .btn-outline { background: var(--cream); color: var(--ink); border-color: var(--outline); }
+    .btn-danger { background: var(--pale-terra); color: var(--deep-terra); border-color: transparent; padding: 6px 10px; font-size: 13px; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+    input[type="text"], input[type="date"], select {
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid var(--outline);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--hunter);
+      outline-offset: 1px;
+    }
+
+    .stands-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stand-card {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .stand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .stand-badge {
+      background: var(--hunter);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .stand-top input { flex: 1; min-width: 140px; padding: 6px 10px; font-size: 13px; }
+    .stand-top select { padding: 6px 10px; font-size: 13px; }
+
+    .trap-row {
+      display: grid;
+      grid-template-columns: 42px 1.3fr 1fr 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    @media (max-width: 680px) {
+      .trap-row { grid-template-columns: 36px 1fr 1fr; }
+    }
+    .trap-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--hunter);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blaze-toggle {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--deep-terra);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Sticky Poster Preview */
+    .poster-wrap {
+      position: sticky;
+      top: 20px;
+    }
+    .poster {
+      background: #FFFFFF;
+      border: 2px solid var(--hunter);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .poster-head {
+      background: var(--hunter);
+      color: #FFFFFF;
+      padding: 20px 22px;
+      text-align: center;
+    }
+    .poster-head .tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      font-weight: 600;
+    }
+    .poster-head h3 {
+      margin: 4px 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .poster-head .meta {
+      font-size: 13px;
+      opacity: 0.88;
+    }
+    .poster-body {
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .qr-box {
+      width: 240px;
+      height: 240px;
+      padding: 10px;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .poster-steps {
+      width: 100%;
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .poster-steps ol { margin: 6px 0 0; padding-left: 18px; }
+    .poster-steps li { margin-bottom: 3px; }
+    .poster-foot {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 10px;
+    }
+
+    .status-bar {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .err-banner {
+      background: var(--pale-terra);
+      color: var(--deep-terra);
+      border: 1px solid rgba(217, 72, 30, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: none;
+    }
+
+    /* Clean A4 print sheet: hides builder chrome and prints ONLY the poster crisp and large. */
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .poster-wrap { position: static; }
+      .poster { border-width: 3px; border-radius: 16px; }
+      .poster-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 28px 24px; }
+      .poster-head h3 { font-size: 36px; }
+      .poster-head .meta { font-size: 16px; }
+      .poster-body { padding: 30px 28px; gap: 22px; }
+      .qr-box { width: 340px; height: 340px; border-width: 2px; }
+      .poster-steps { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 16px; padding: 18px 22px; }
+      .poster-foot { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="eyebrow">StandCard &middot; Ground Tools</span>
+        <h1>Sporting Course Builder &amp; QR Poster</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn-outline-light" id="load-btn" type="button">Load saved layout</button>
+        <input type="file" id="load-input" accept="application/json,.json" hidden />
+        <button class="btn-outline-light" id="save-btn" type="button">Save layout (.json)</button>
+        <button class="btn-light" id="print-btn" type="button">Print A4 QR Poster</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left column: Course editor -->
+    <section class="no-print">
+      <div class="card">
+        <h2>Ground details</h2>
+        <div class="field-grid">
+          <label>
+            Ground name
+            <input type="text" id="ground-name" value="Westfield Shooting Ground" maxlength="60" placeholder="e.g. High Lodge" />
+          </label>
+          <label>
+            Course date
+            <input type="date" id="course-date" />
+          </label>
+        </div>
+        <p style="margin:10px 0 0; font-size:13px; color:var(--ink-muted);">
+          No account or login needed. Everything is encoded inside the QR code so shooters can load today's layout with zero mobile signal. Save the <code>.json</code> file to tweak a few stands next week without starting from scratch.
+        </p>
+      </div>
+
+      <div class="stands-header">
+        <h2 style="margin:0; font-family:Georgia,serif; font-size:20px; font-weight:500;">Stands (<span id="stand-count-label">10</span>)</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline btn-sm" id="add-stand-btn" type="button">+ Add stand</button>
+        </div>
+      </div>
+
+      <div id="stands-container"></div>
+    </section>
+
+    <!-- Right column: Live Printable A4 Poster Preview -->
+    <aside class="poster-wrap">
+      <div class="poster" id="poster">
+        <div class="poster-head">
+          <div class="tag">StandCard &middot; Today's Sporting Course</div>
+          <h3 id="poster-ground">Westfield Shooting Ground</h3>
+          <div class="meta" id="poster-meta">10 stands &middot; Updated 1 Jan 2027</div>
+        </div>
+        <div class="poster-body">
+          <div class="qr-box" id="qr-container" aria-label="Course layout QR code"></div>
+          <div class="err-banner" id="qr-error"></div>
+          <div class="poster-steps">
+            <strong>Load today's traps in one scan (works offline):</strong>
+            <ol>
+              <li>Open <strong>StandCard</strong> on your phone and tap <strong>Start new round</strong>.</li>
+              <li>Tap <strong>Scan course QR</strong> and point at this poster.</li>
+              <li>All stands and trap presentations load automatically — ready for Stand 1.</li>
+            </ol>
+          </div>
+          <div class="poster-foot">
+            <span><strong>StandCard</strong> &middot; Clay Scorecard</span>
+            <span>Works 100% offline &middot; No account</span>
+          </div>
+        </div>
+      </div>
+      <div class="status-bar no-print">
+        <span id="qr-stats">QR v12 &middot; 340 bytes</span>
+        <span>Format: <code>SC1</code></span>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /*
+     * Minimal, self-contained ISO/IEC 18004 QR Code generator (Byte mode, ECC Level M, Versions 1..20).
+     * Inlined so this single HTML file works anywhere (GitHub Pages, local file://, or emailed to a ground).
+     */
+    const StandCardQR = (function () {
+      'use strict';
+
+      const ALIGN = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+        [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66],
+        [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78],
+        [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90],
+      ];
+
+      const ECC_M = [
+        null,
+        [26, 10, 1, 16, 0, 0],
+        [44, 16, 1, 28, 0, 0],
+        [70, 26, 1, 44, 0, 0],
+        [100, 18, 2, 32, 0, 0],
+        [134, 24, 2, 43, 0, 0],
+        [172, 16, 4, 27, 0, 0],
+        [196, 18, 4, 31, 0, 0],
+        [242, 22, 2, 38, 2, 39],
+        [292, 22, 3, 36, 2, 37],
+        [346, 26, 4, 43, 1, 44],
+        [404, 30, 1, 50, 4, 51],
+        [466, 22, 6, 36, 2, 37],
+        [532, 22, 8, 37, 1, 38],
+        [581, 24, 4, 40, 5, 41],
+        [655, 24, 5, 41, 5, 42],
+        [733, 28, 7, 45, 3, 46],
+        [815, 28, 10, 46, 1, 47],
+        [901, 26, 9, 43, 4, 44],
+        [991, 26, 3, 44, 11, 45],
+        [1085, 26, 3, 41, 13, 42],
+      ];
+
+      const FORMAT_M = [
+        0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0,
+      ];
+
+      const VERSION_INFO = {
+        7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3, 11: 0x0bbf6,
+        12: 0x0c762, 13: 0x0d847, 14: 0x0e60d, 15: 0x0f928, 16: 0x10b78,
+        17: 0x1145d, 18: 0x12a17, 19: 0x13532, 20: 0x149a6,
+      };
+
+      function gfMul(x, y) {
+        let r = 0;
+        for (let i = 7; i >= 0; i--) {
+          r = (r << 1) ^ ((r >>> 7) * 0x11d);
+          if ((y >>> i) & 1) r ^= x;
+        }
+        return r;
+      }
+
+      function rsGenerator(degree) {
+        let poly = [1];
+        let root = 1;
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+          root = gfMul(root, 2);
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecCount) {
+        const gen = rsGenerator(ecCount);
+        const rem = new Array(ecCount).fill(0);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecCount; j++) {
+            rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      function utf8Bytes(str) {
+        return Array.from(new TextEncoder().encode(str));
+      }
+
+      function pickVersion(byteLen) {
+        for (let v = 1; v <= 20; v++) {
+          const row = ECC_M[v];
+          const dataCapBytes = row[2] * row[3] + row[4] * row[5];
+          const charCountBits = v <= 9 ? 8 : 16;
+          const neededBits = 4 + charCountBits + byteLen * 8;
+          if (neededBits <= dataCapBytes * 8) return v;
+        }
+        throw new Error('Course payload is too large for a single QR code (max ~660 bytes).');
+      }
+
+      function buildCodewords(bytes, version) {
+        const row = ECC_M[version];
+        const ecLen = row[1], g1b = row[2], g1d = row[3], g2b = row[4], g2d = row[5];
+        const dataCapBytes = g1b * g1d + g2b * g2d;
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+
+        pushBits(4, 4); // Byte mode
+        pushBits(bytes.length, version <= 9 ? 8 : 16);
+        for (let k = 0; k < bytes.length; k++) pushBits(bytes[k], 8);
+
+        const capBits = dataCapBytes * 8;
+        const term = Math.min(4, capBits - bits.length);
+        for (let i = 0; i < term; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          dataBytes.push(byte);
+        }
+        let pad = 0;
+        while (dataBytes.length < dataCapBytes) {
+          dataBytes.push(pad % 2 === 0 ? 0xec : 0x11);
+          pad++;
+        }
+
+        const blocks = [];
+        let offset = 0;
+        for (let i = 0; i < g1b; i++) {
+          const d = dataBytes.slice(offset, offset + g1d);
+          offset += g1d;
+          blocks.push({ d: d, e: rsRemainder(d, ecLen) });
+        }
+        for (let i = 0; i < g2b; i++) {
+          const d = dataBytes.slice(offset, offset + g2d);
+          offset += g2d;
+          blocks.push({ d: d, e: rsRemainder(d, ecLen) });
+        }
+
+        const out = [];
+        const maxData = Math.max(g1d, g2d);
+        for (let i = 0; i < maxData; i++) {
+          for (let b = 0; b < blocks.length; b++) {
+            if (i < blocks[b].d.length) out.push(blocks[b].d[i]);
+          }
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (let b = 0; b < blocks.length; b++) out.push(blocks[b].e[i]);
+        }
+        return out;
+      }
+
+      function createMatrix(version, codewords) {
+        const size = version * 4 + 17;
+        const mod = Array.from({ length: size }, () => new Array(size).fill(false));
+        const func = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            mod[r][c] = v;
+            func[r][c] = true;
+          }
+        };
+
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const dist = Math.max(Math.abs(dr - 3), Math.abs(dc - 3));
+              const dark = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dist === 0 || dist === 1 || dist === 3);
+              setFunc(r0 + dr, c0 + dc, dark);
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        const coords = ALIGN[version];
+        for (let a = 0; a < coords.length; a++) {
+          for (let b = 0; b < coords.length; b++) {
+            const r = coords[a], c = coords[b];
+            if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dist = Math.max(Math.abs(dr), Math.abs(dc));
+                setFunc(r + dr, c + dc, dist === 0 || dist === 2);
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i <= 8; i++) {
+          if (i !== 6) { setFunc(8, i, false); setFunc(i, 8, false); }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          setFunc(size - 1 - i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        if (version >= 7) {
+          const vbits = VERSION_INFO[version];
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vbits >>> i) & 1) !== 0;
+            const a = Math.floor(i / 3);
+            const b = size - 11 + (i % 3);
+            setFunc(a, b, dark);
+            setFunc(b, a, dark);
+          }
+        }
+
+        let bitIdx = 0;
+        const totalBits = codewords.length * 8;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          const upward = (((right + 1) & 2) === 0);
+          for (let vert = 0; vert < size; vert++) {
+            const r = upward ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!func[r][c]) {
+                let dark = false;
+                if (bitIdx < totalBits) {
+                  dark = ((codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) !== 0;
+                  bitIdx++;
+                }
+                mod[r][c] = dark;
+              }
+            }
+          }
+        }
+
+        const maskPred = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+        ];
+
+        const applyFormat = (grid, mask) => {
+          const f = FORMAT_M[mask];
+          for (let i = 0; i <= 5; i++) grid[8][i] = ((f >>> (14 - i)) & 1) !== 0;
+          grid[8][7] = ((f >>> 8) & 1) !== 0;
+          grid[8][8] = ((f >>> 7) & 1) !== 0;
+          grid[7][8] = ((f >>> 6) & 1) !== 0;
+          for (let i = 9; i < 15; i++) grid[14 - i][8] = ((f >>> (14 - i)) & 1) !== 0;
+
+          for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = ((f >>> i) & 1) !== 0;
+          for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = ((f >>> (14 - i)) & 1) !== 0;
+          grid[size - 8][8] = true;
+        };
+
+        const penalty = (grid) => {
+          let score = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (grid[r][c] === grid[r][c - 1]) run++;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (grid[r][c] === grid[r - 1][c]) run++;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = grid[r][c];
+              if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) score += 3;
+            }
+          }
+          let dark = 0;
+          for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c]) dark++;
+          const k = Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size));
+          score += k * 10;
+          return score;
+        };
+
+        let bestGrid = null;
+        let bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const cand = mod.map((row, r) => row.map((v, c) => (!func[r][c] && maskPred[m](r, c)) ? !v : v));
+          applyFormat(cand, m);
+          const s = penalty(cand);
+          if (s < bestScore) { bestScore = s; bestGrid = cand; }
+        }
+        return bestGrid;
+      }
+
+      function renderSvg(text, darkColor = '#111815', lightColor = '#FFFFFF', quietZone = 4) {
+        const bytes = utf8Bytes(text);
+        const version = pickVersion(bytes.length);
+        const codewords = buildCodewords(bytes, version);
+        const grid = createMatrix(version, codewords);
+        const size = grid.length;
+        const total = size + quietZone * 2;
+        const rects = [];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c]) {
+              rects.push(`<rect x="${c + quietZone}" y="${r + quietZone}" width="1" height="1"/>`);
+            }
+          }
+        }
+        return {
+          version: version,
+          bytes: bytes.length,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="${lightColor}"/><g fill="${darkColor}">${rects.join('')}</g></svg>`,
+        };
+      }
+
+      return { renderSvg: renderSvg };
+    })();
+  </script>
+  <script>
+    const FLIGHTS = [
+      ['-', 'Flight not set'],
+      ['c', 'Crosser'],
+      ['a', 'Quartering away'],
+      ['i', 'Quartering in'],
+      ['g', 'Going away'],
+      ['n', 'Incoming'],
+      ['d', 'Driven'],
+      ['t', 'Teal'],
+      ['l', 'Looper'],
+      ['p', 'Dropping'],
+      ['r', 'Rabbit'],
+    ];
+    const STRAIGHT_DEFAULT_FLIGHTS = new Set(['t', 'd', 'g', 'n']);
+
+    const DIRECTIONS = [
+      ['U', 'Direction unset'],
+      ['L', 'Left to right'],
+      ['R', 'Right to left'],
+      ['S', 'Straight'],
+    ];
+
+    const TARGETS = [
+      ['s', 'Standard'],
+      ['m', 'Midi'],
+      ['n', 'Mini'],
+      ['b', 'Battue'],
+      ['r', 'Rabbit'],
+    ];
+
+    const LEGACY_FLIGHT_MAP = {
+      '': '-', cr: 'c', qa: 'a', qi: 'i', ga: 'g', in: 'n', dr: 'd', tl: 't', lp: 'l', dp: 'p', rb: 'r',
+    };
+    const LEGACY_TARGET_MAP = { st: 's', md: 'm', mn: 'n', bt: 'b', rb: 'r' };
+
+    const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    const state = {
+      ground: 'Westfield Shooting Ground',
+      date: new Date().toISOString().slice(0, 10),
+      stands: [
+        { name: '', traps: [{ l: 'A', f: 'c', d: 'L', t: 's', b: false }, { l: 'B', f: 'g', d: 'S', t: 's', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 't', d: 'S', t: 'm', b: false }, { l: 'B', f: 'c', d: 'R', t: 's', b: true }] },
+        { name: '', traps: [{ l: 'A', f: 'r', d: 'L', t: 'r', b: false }, { l: 'B', f: 'l', d: 'R', t: 's', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'd', d: 'S', t: 's', b: false }, { l: 'B', f: 'd', d: 'S', t: 'b', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'a', d: 'L', t: 's', b: false }, { l: 'B', f: 'i', d: 'R', t: 'n', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'c', d: 'R', t: 'b', b: false }, { l: 'B', f: 'p', d: 'L', t: 's', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'n', d: 'S', t: 's', b: false }, { l: 'B', f: 'c', d: 'L', t: 'm', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'c', d: 'L', t: 's', b: false }, { l: 'B', f: 'c', d: 'R', t: 's', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 'l', d: 'L', t: 's', b: true }, { l: 'B', f: 'a', d: 'R', t: 's', b: false }] },
+        { name: '', traps: [{ l: 'A', f: 't', d: 'S', t: 's', b: false }, { l: 'B', f: 'r', d: 'R', t: 'r', b: false }] },
+      ],
+    };
+
+    const groundInput = document.getElementById('ground-name');
+    const dateInput = document.getElementById('course-date');
+    const standsContainer = document.getElementById('stands-container');
+    const standCountLabel = document.getElementById('stand-count-label');
+    const posterGround = document.getElementById('poster-ground');
+    const posterMeta = document.getElementById('poster-meta');
+    const qrContainer = document.getElementById('qr-container');
+    const qrStats = document.getElementById('qr-stats');
+    const qrError = document.getElementById('qr-error');
+    const printBtn = document.getElementById('print-btn');
+
+    groundInput.value = state.ground;
+    dateInput.value = state.date;
+
+    function formatLongDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso + 'T12:00:00');
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function cleanDelim(str) {
+      return (str || '').trim().replace(/[|;,~:]+/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Compact SC1 QR payload (~10 bytes/stand, so 25 stands fits easily in a crisp low-density QR):
+     *   SC1|<ground>|<YYYY-MM-DD>|<stand1>;<stand2>;...
+     * Each stand: <trap1>,<trap2>[~<standName>]
+     * Each trap:  [<letter>:]<flight><dir>[<target>][z]   (letter omitted if sequential A,B,C; target omitted if standard 's')
+     */
+    function buildPayload() {
+      const ground = cleanDelim(state.ground) || 'Sporting Course';
+      const date = cleanDelim(state.date);
+      const stands = state.stands.map((st) => {
+        const traps = st.traps.map((tr, idx) => {
+          const expectedLetter = LETTERS[idx] || '';
+          const prefix = tr.l && tr.l !== expectedLetter ? `${tr.l}:` : '';
+          const f = tr.f || '-';
+          const d = tr.d || 'U';
+          const t = tr.t && tr.t !== 's' ? tr.t : '';
+          const z = tr.b ? 'z' : '';
+          return `${prefix}${f}${d}${t}${z}`;
+        }).join(',');
+        const nm = cleanDelim(st.name);
+        return nm ? `${traps}~${nm}` : traps;
+      }).join(';');
+      return `SC1|${ground}|${date}|${stands}`;
+    }
+
+    function standIsBlank(st) {
+      if (!Array.isArray(st.traps) || st.traps.length === 0) return true;
+      return st.traps.every(tr => (!tr.f || tr.f === '-') && (!tr.d || tr.d === 'U') && (!tr.t || tr.t === 's') && !tr.b);
+    }
+
+    function validateCourseStands() {
+      const emptyIdx = state.stands.findIndex(st => !Array.isArray(st.traps) || st.traps.length === 0);
+      if (emptyIdx >= 0) {
+        return `Stand ${emptyIdx + 1} has no traps. Add a trap or remove the stand before printing.`;
+      }
+      const lastFilled = state.stands.reduce((acc, st, idx) => (!standIsBlank(st) ? idx : acc), -1);
+      if (lastFilled > 0) {
+        for (let i = 0; i < lastFilled; i++) {
+          if (standIsBlank(state.stands[i])) {
+            return `Stand ${i + 1} is blank between filled stands. Fill in its traps or remove it so stand numbers stay in order.`;
+          }
+        }
+      }
+      return null;
+    }
+
+    function updatePoster() {
+      const g = state.ground.trim() || 'Sporting Course';
+      posterGround.textContent = g;
+      const n = state.stands.length;
+      const dateStr = formatLongDate(state.date);
+      posterMeta.textContent = `${n} ${n === 1 ? 'stand' : 'stands'}` + (dateStr ? ` \u00B7 Updated ${dateStr}` : '');
+      standCountLabel.textContent = String(n);
+
+      const validationError = validateCourseStands();
+      if (validationError) {
+        qrContainer.innerHTML = '';
+        qrError.textContent = validationError;
+        qrError.style.display = 'block';
+        qrStats.textContent = 'Fix blank stand to generate QR';
+        printBtn.disabled = true;
+        return;
+      }
+
+      const payload = buildPayload();
+      try {
+        const res = StandCardQR.renderSvg(payload, '#111815', '#FFFFFF', 4);
+        qrContainer.innerHTML = res.svg;
+        qrError.style.display = 'none';
+        qrStats.textContent = `QR v${res.version} \u00B7 ${res.bytes} bytes`;
+        printBtn.disabled = false;
+      } catch (err) {
+        qrContainer.innerHTML = '';
+        qrError.textContent = err.message + ' Try shortening stand names or reducing stand count.';
+        qrError.style.display = 'block';
+        qrStats.textContent = 'Payload too large';
+        printBtn.disabled = true;
+      }
+    }
+
+    function optionsHtml(list, selected) {
+      return list.map(([val, label]) =>
+        `<option value="${val}"${val === selected ? ' selected' : ''}>${label}</option>`
+      ).join('');
+    }
+
+    function renderStands() {
+      standsContainer.innerHTML = '';
+      state.stands.forEach((st, sIdx) => {
+        const el = document.createElement('div');
+        el.className = 'stand-card';
+
+        const top = document.createElement('div');
+        top.className = 'stand-top';
+        top.innerHTML = `
+          <span class="stand-badge">Stand ${sIdx + 1}</span>
+          <input type="text" placeholder="Optional stand name" maxlength="24" value="${st.name.replace(/"/g, '&quot;')}" data-role="name" />
+          ${state.stands.length > 1 ? '<button type="button" class="btn-danger" data-role="remove-stand">Remove</button>' : ''}
+        `;
+        top.querySelector('[data-role="name"]').addEventListener('input', (e) => {
+          st.name = e.target.value;
+          updatePoster();
+        });
+        const remBtn = top.querySelector('[data-role="remove-stand"]');
+        if (remBtn) {
+          remBtn.addEventListener('click', () => {
+            state.stands.splice(sIdx, 1);
+            renderStands();
+          });
+        }
+        el.appendChild(top);
+
+        st.traps.forEach((tr, tIdx) => {
+          const row = document.createElement('div');
+          row.className = 'trap-row';
+          row.innerHTML = `
+            <span class="trap-letter">${tr.l}</span>
+            <select data-role="flight" aria-label="Trap ${tr.l} flight">${optionsHtml(FLIGHTS, tr.f)}</select>
+            <select data-role="dir" aria-label="Trap ${tr.l} direction">${optionsHtml(DIRECTIONS, tr.d)}</select>
+            <select data-role="target" aria-label="Trap ${tr.l} target">${optionsHtml(TARGETS, tr.t)}</select>
+            <label class="blaze-toggle"><input type="checkbox" ${tr.b ? 'checked' : ''} data-role="blaze" /> Blaze</label>
+            ${st.traps.length > 1 ? '<button type="button" class="btn-danger" data-role="del-trap" aria-label="Remove trap">&times;</button>' : '<span></span>'}
+          `;
+
+          row.querySelector('[data-role="flight"]').addEventListener('change', (e) => {
+            const prev = tr.f;
+            const next = e.target.value;
+            tr.f = next;
+            if (STRAIGHT_DEFAULT_FLIGHTS.has(next) && tr.d === 'U') tr.d = 'S';
+            else if (STRAIGHT_DEFAULT_FLIGHTS.has(prev) && !STRAIGHT_DEFAULT_FLIGHTS.has(next) && tr.d === 'S') tr.d = 'U';
+            if (next === 'r' && tr.t === 's') tr.t = 'r';
+            else if (prev === 'r' && next !== 'r' && tr.t === 'r') tr.t = 's';
+            renderStands();
+          });
+          row.querySelector('[data-role="dir"]').addEventListener('change', (e) => {
+            tr.d = e.target.value;
+            updatePoster();
+          });
+          row.querySelector('[data-role="target"]').addEventListener('change', (e) => {
+            tr.t = e.target.value;
+            updatePoster();
+          });
+          row.querySelector('[data-role="blaze"]').addEventListener('change', (e) => {
+            tr.b = e.target.checked;
+            updatePoster();
+          });
+          const delTrap = row.querySelector('[data-role="del-trap"]');
+          if (delTrap) {
+            delTrap.addEventListener('click', () => {
+              st.traps.splice(tIdx, 1);
+              renderStands();
+            });
+          }
+          el.appendChild(row);
+        });
+
+        const foot = document.createElement('div');
+        foot.style.cssText = 'padding-top:8px; border-top:1px solid var(--hairline);';
+        foot.innerHTML = '<button type="button" class="btn-outline btn-sm" data-role="add-trap">+ Add trap</button>';
+        foot.querySelector('[data-role="add-trap"]').addEventListener('click', () => {
+          const used = new Set(st.traps.map(t => t.l));
+          const next = Array.from(LETTERS).find(ch => !used.has(ch)) || 'Z';
+          st.traps.push({ l: next, f: '-', d: 'U', t: 's', b: false });
+          renderStands();
+        });
+        el.appendChild(foot);
+
+        standsContainer.appendChild(el);
+      });
+      updatePoster();
+    }
+
+    groundInput.addEventListener('input', (e) => { state.ground = e.target.value; updatePoster(); });
+    dateInput.addEventListener('change', (e) => { state.date = e.target.value; updatePoster(); });
+    document.getElementById('add-stand-btn').addEventListener('click', () => {
+      if (state.stands.length >= 30) return;
+      state.stands.push({
+        name: '',
+        traps: [
+          { l: 'A', f: '-', d: 'U', t: 's', b: false },
+          { l: 'B', f: '-', d: 'U', t: 's', b: false },
+        ],
+      });
+      renderStands();
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    document.getElementById('save-btn').addEventListener('click', () => {
+      const slug = (state.ground.trim() || 'standcard-course').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-${state.date || 'layout'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const loadInput = document.getElementById('load-input');
+    document.getElementById('load-btn').addEventListener('click', () => loadInput.click());
+    loadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed.stands) || parsed.stands.length === 0) throw new Error('Invalid file');
+          state.ground = typeof parsed.ground === 'string' ? parsed.ground : '';
+          state.date = typeof parsed.date === 'string' ? parsed.date : state.date;
+          state.stands = parsed.stands.map(st => ({
+            name: typeof st.name === 'string' ? st.name : '',
+            traps: (Array.isArray(st.traps) ? st.traps : []).map(tr => ({
+              l: tr.l || 'A',
+              f: LEGACY_FLIGHT_MAP[tr.f] !== undefined ? LEGACY_FLIGHT_MAP[tr.f] : (tr.f || '-'),
+              d: tr.d || 'U',
+              t: LEGACY_TARGET_MAP[tr.t] || tr.t || 's',
+              b: Boolean(tr.b),
+            })),
+          }));
+          groundInput.value = state.ground;
+          dateInput.value = state.date;
+          renderStands();
+        } catch {
+          alert('That file does not look like a saved StandCard course layout.');
+        }
+      };
+      reader.readAsText(file);
+      loadInput.value = '';
+    });
+
+    renderStands();
+  </script>
+</body>
+</html>
